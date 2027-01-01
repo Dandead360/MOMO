@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Equine Reader">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<title>Equine Reader Professional 5.5 | مطالعه هوشمند</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f4;--surface:#fff;--ink:#172b25;--muted:#718079;--line:#e1e9e4;--brand:#176b52;--brand2:#e8f4ee;--shadow:0 10px 34px rgba(20,50,37,.07)}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#143c30,#1b6a51);color:#fff;padding:18px max(18px,env(safe-area-inset-left));position:sticky;top:0;z-index:5;box-shadow:0 5px 20px #123b2b20}h1{font-size:19px;margin:0 0 3px;font-weight:750}.sub{font-size:12px;opacity:.8}
+main{max-width:1180px;margin:0 auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:16px;align-items:start}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}.reader{grid-row:span 3}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
+button,.filebtn{border:1px solid var(--line);background:#f8faf8;color:var(--ink);border-radius:11px;padding:10px 13px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}button:active,.filebtn:active{transform:scale(.98)}button.primary{background:var(--brand);border-color:var(--brand);color:white}button:disabled{opacity:.4;cursor:not-allowed}.filebtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;flex:1;background:var(--brand2);border-color:#d3e8dc;color:#14563f}.filebtn input{display:none}.small{font-size:12px;color:var(--muted)}.badge{background:#edf4ef;border-radius:20px;padding:5px 9px;font-size:11px;color:#49645a;font-weight:650}
+#stage{background:#28332f;border-radius:14px;min-height:260px;height:min(74vh,1000px);overflow:auto;padding:16px;touch-action:pan-x pan-y;overscroll-behavior:contain;display:flex;align-items:flex-start;justify-content:center}#paper{position:relative;margin:0 auto;background:white;box-shadow:0 8px 30px #0005;isolation:isolate;flex:0 0 auto}#pdfCanvas{display:block;max-width:none}#textLayer{position:absolute;inset:0;overflow:hidden;line-height:1;text-align:initial;transform-origin:0 0;user-select:text;-webkit-user-select:text}#textLayer>span,#textLayer>br{position:absolute;color:transparent!important;white-space:pre;transform-origin:0 0;cursor:text}#textLayer .hit{position:static;display:inline;color:transparent!important;white-space:inherit;transform:none;cursor:pointer;user-select:none;-webkit-user-select:none}#textLayer ::selection{background:rgba(40,120,220,.28)}
+.hit{background:#ffdf7180!important;border-radius:3px}.hit.known{background:transparent!important;border-bottom:2px solid #15945e;border-radius:0}.hit.unknown{background:#f7a94b70!important}
+input[type=search]{width:100%;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fbfcfb;outline:none}input[type=search]:focus{border-color:#6aa88b;box-shadow:0 0 0 3px #176b5218}
+#wordBox{display:none;position:fixed;z-index:20;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(640px,calc(100% - 28px));margin:auto;padding:18px;border:1px solid #d5e2da;border-radius:22px;box-shadow:0 16px 55px #10251d45;background:#fff;max-height:min(56vh,480px);overflow:auto}#wordBox .meaning{font-size:21px;font-weight:750;margin:8px 0 4px;color:#173b30}#wordBox .desc{white-space:pre-wrap;line-height:1.8;color:var(--muted);font-size:14px}#wordBox .word-prompt{font-size:12px;color:var(--muted);margin-top:14px}#wordBox button{min-height:43px;padding:10px 14px}#wordBox button.selected-status{outline:2px solid var(--brand);outline-offset:1px;background:#e7f4ed;color:#14553f}#wordBox .word-head{display:flex;align-items:center;justify-content:space-between;gap:10px}#wordBox #word{font-size:22px!important;letter-spacing:.1px}
+#words{max-height:300px;overflow:auto}.word{padding:10px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;cursor:pointer}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f4f7f4;padding:11px 8px;border-radius:12px;text-align:center}.stat b{display:block;font-size:20px;color:var(--brand)}#toast{font-size:12px;color:var(--muted);min-height:18px;margin-top:7px}
+body.reader-mode header,body.reader-mode main>section:not(.reader){display:none}body.reader-mode main{display:block;max-width:none;padding:0}body.reader-mode .reader{border:0;border-radius:0;padding:10px;box-shadow:none}body.reader-mode #stage{height:calc(100dvh - 116px);max-height:none;border-radius:10px}
+@media(max-width:800px){header{padding:12px 15px}h1{font-size:16px}.sub{font-size:11px}main{display:flex;flex-direction:column;padding:10px;gap:10px}.card{width:100%;border-radius:15px;padding:12px}.reader{order:0}#stage{height:calc(100dvh - 290px);min-height:310px;max-height:760px;padding:8px}.reader .row{gap:6px}.reader button,.reader .filebtn{padding:9px 10px;font-size:12px}.reader .row.between{margin-bottom:5px}.reader .small{font-size:11px}#wordBox{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 16px);border-radius:18px;padding:15px;max-height:58vh}#wordBox .row{gap:7px}#wordBox button{flex:1;font-size:12px}body.reader-mode header{display:none}body.reader-mode .reader{padding:7px!important}body.reader-mode #stage{height:calc(100dvh - 106px);max-height:none}}
+@media(min-width:801px){header{padding-left:max(20px,calc((100vw - 1140px)/2));padding-right:max(20px,calc((100vw - 1140px)/2))}}
+
+#paper{overflow:hidden}
+#textLayer{pointer-events:none;opacity:0}
+#hitLayer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#hitLayer .hit{position:absolute;display:block;pointer-events:auto;cursor:pointer;border:0;padding:0;min-width:0;min-height:0;margin:0;border-radius:3px;background:#ffdc6680;outline:0;touch-action:manipulation;transition:none}
+#hitLayer .hit:focus-visible{outline:2px solid #176b52;outline-offset:1px}
+#hitLayer .hit.known{background:transparent;border-bottom:2px solid #15945e;border-radius:0}
+#hitLayer .hit.unknown{background:#f7a94b70}
+#sheetBackdrop{position:fixed;inset:0;background:#101b1680;z-index:19;backdrop-filter:blur(2px)}
+#wordBox{z-index:21;animation:sheetIn .18s ease-out;overscroll-behavior:contain}
+@keyframes sheetIn{from{transform:translateY(18px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.scan-notice{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff4dc;color:#79571d;font-size:12px}
+#stage{scrollbar-gutter:stable; -webkit-overflow-scrolling:touch;direction:ltr;justify-content:flex-start}#paper{margin-inline:auto;direction:ltr;transform:none}#textLayer{opacity:0!important;pointer-events:none!important}
+button:focus-visible,.filebtn:focus-within{outline:3px solid #83b99e;outline-offset:2px}
+/* iPhone / iOS touch ergonomics */
+button,.filebtn{ -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+#stage{overscroll-behavior-x:contain;overscroll-behavior-y:contain}
+#wordBox{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+@supports(height:100dvh){@media(max-width:800px){#stage{height:calc(100dvh - 290px)}body.reader-mode #stage{height:calc(100dvh - 106px)}}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+#progressBar{height:100%;width:0;background:#21845f;border-radius:20px;transition:width .2s}.progress-track{height:7px;background:#edf2ee;border-radius:20px;overflow:hidden;margin:8px 0 12px}#filterStatus{font:inherit;color:var(--ink)}@media(max-width:500px){.statgrid{gap:4px!important}.stat{padding:9px 3px}.stat b{font-size:17px}.stat .small{font-size:10px}}\n
+/* Version 5.5: responsive iPhone layout */
+.reader-toolbar{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:8px;margin:10px 0;align-items:stretch}
+.tool-group{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:5px;background:#f4f7f4;border:1px solid var(--line);border-radius:13px}
+.tool-group button{min-height:42px;padding:8px 11px;white-space:nowrap}
+.page-indicator,.zoom-label{font-size:12px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 3px}
+#stage{height:clamp(360px,62vh,900px);height:clamp(360px,62svh,900px);min-height:360px;max-height:none;overscroll-behavior:contain;touch-action:pan-x pan-y;scroll-behavior:auto}
+#paper{transform:none!important;transform-origin:0 0!important}
+body.reader-focus header,body.reader-focus main>section:not(.reader){display:none}
+body.reader-focus main{display:block;max-width:none;padding:8px}
+body.reader-focus .reader{border:0;border-radius:0;padding:8px;box-shadow:none}
+body.reader-focus #stage{height:clamp(360px,68svh,1000px)}
+body.reader-fullscreen{overflow:hidden}
+body.reader-fullscreen header,body.reader-fullscreen main>section:not(.reader){display:none}
+body.reader-fullscreen main{display:block;max-width:none;padding:0}
+body.reader-fullscreen .reader{border:0;border-radius:0;padding:8px;box-shadow:none;height:100svh;display:flex;flex-direction:column}
+body.reader-fullscreen .reader-toolbar{flex:0 0 auto}
+body.reader-fullscreen #stage{height:auto;min-height:0;max-height:none;flex:1 1 auto}
+body.reader-fullscreen #pageNote,body.reader-fullscreen #toast,body.reader-fullscreen #matchNotice,body.reader-fullscreen #scanNotice{flex:0 0 auto}
+@media(max-width:800px){
+ main{padding:8px;gap:8px}.card{padding:10px;border-radius:14px}
+ .reader-toolbar{grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+ .zoom-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+ .zoom-tools button{min-width:0;padding:7px 3px;font-size:11px}
+ .mode-tools{grid-column:1/-1}
+ .tool-group{gap:5px;padding:4px}
+ .tool-group button{font-size:12px;padding:8px 9px;min-height:44px;flex:1}
+ .page-indicator,.zoom-label{font-size:12px;min-width:42px;text-align:center}
+ #stage{height:52vh;height:52svh;min-height:340px;padding:6px}
+ .reader .row button,.reader .filebtn{min-height:44px}
+ body.reader-focus main{padding:0}body.reader-focus .reader{padding:7px}
+ body.reader-focus #stage{height:66vh;height:66svh;min-height:360px}
+ body.reader-fullscreen .reader{padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))}
+ body.reader-fullscreen #stage{min-height:0}
+}
+@media(max-width:380px){.tool-group button{padding:7px 6px;font-size:11px}.reader-toolbar{gap:4px}.page-indicator,.zoom-label{min-width:36px}}
+
+</style>
+</head>
+<body>
+<header><h1>مطالعه هوشمند دامپزشکی اسب</h1><div class="sub">نسخه ۵.۵ · مطالعه PDF، واژه‌نامه شخصی و پیگیری یادگیری · قابل استفاده آفلاین</div></header>
+<main>
+<section class="card reader">
+ <div class="row between"><b>کتاب</b><span id="bookTitle" class="small"></span><span id="state" class="badge">در حال آماده‌سازی…</span></div>
+ <div class="row" style="margin:10px 0">
+  <button id="prev" disabled>قبلی</button><span class="small"><b id="pno">—</b> / <span id="ptotal">—</span></span><button id="next" disabled>بعدی</button>
+  <span style="flex:1"></span><button id="minus">−</button><span id="zoom" class="small">100%</span><button id="plus">+</button><button id="fit">تناسب</button><button id="distraction" type="button" aria-pressed="false">مطالعه متمرکز</button><button id="fullscreen" type="button" aria-pressed="false">تمام‌صفحه</button>
+ </div>
+ <div id="stage" role="region" aria-label="صفحه مطالعه PDF" tabindex="0"><div id="empty" style="color:white;text-align:center;padding:65px 12px">برای شروع، یک فایل PDF اضافه کن.</div><div id="paper" hidden><canvas id="pdfCanvas"></canvas><div id="textLayer"></div><div id="hitLayer" aria-label="واژه‌های قابل انتخاب"></div></div></div>
+ <div class="small" id="pageNote" style="margin-top:8px">برای دیدن معنی، روی واژه‌های مشخص‌شده لمس کن؛ برای بزرگ‌نمایی از + و − استفاده کن.</div>
+ <div id="toast" role="status" aria-live="polite"></div><div id="matchNotice" class="small" aria-live="polite" hidden></div><div id="scanNotice" class="scan-notice" hidden></div>
+ <div class="row" style="margin-top:10px">
+  <label class="filebtn">＋ افزودن PDF<input id="pdfFile" type="file" accept="application/pdf" multiple></label>
+  <label class="filebtn">＋ افزودن CSV واژگان<input id="csvFile" type="file" accept=".csv,text/csv" multiple></label>
+ </div>
+ <div class="small" style="margin-top:8px">کتاب‌ها و واژه‌نامه‌های شما فقط روی همین دستگاه ذخیره می‌شوند.</div>
+</section>
+<section class="card">
+ <div class="row between"><b>کتابخانه من</b><span class="badge">ذخیره روی همین آیفون</span></div>
+ <b class="small">کتاب‌های PDF</b><div id="pdfLibrary" class="small" style="margin:6px 0 12px">هنوز کتابی اضافه نشده است.</div>
+ <b class="small">مجموعه‌های واژگان CSV</b><div id="csvLibrary" class="small" style="margin:6px 0">هنوز فایل واژگانی اضافه نشده است.</div>
+ <div class="small">حذف کتاب، وضعیت یادگیری واژه‌ها را پاک نمی‌کند. حذف یک CSV فقط همان مجموعه را از واژه‌نامه فعال خارج می‌کند.</div>
+</section>
+<div id="sheetBackdrop" hidden></div><section class="card" id="wordBox" role="dialog" aria-label="معنی و تلفظ واژه" aria-labelledby="wordBoxTitle" aria-modal="true">
+ <div class="word-head"><b id="wordBoxTitle">معنی و تلفظ</b><button id="closeWord" aria-label="بستن پنجره">✕</button></div>
+ <div id="word" dir="ltr" style="font-weight:700;margin-top:8px"></div>
+ <div class="meaning" id="meaning"></div><div class="desc" id="description"></div>
+ <div class="word-prompt">این کلمه یا عبارت را بلدی؟</div>
+ <div class="row" style="margin-top:10px"><button class="primary" id="known">✓ بلدم</button><button id="unknown">هنوز بلد نیستم</button><button id="speak">🔊 شنیدن تلفظ</button></div>
+</section>
+<section class="card">
+ <div class="row between"><b>پیشرفت یادگیری</b><span class="badge" id="dictCount">۰ لغت</span></div>
+ <div class="statgrid" style="margin:10px 0;grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><b id="total">۰</b><span class="small">کل موارد</span></div><div class="stat"><b id="knownCount">۰</b><span class="small">بلدم</span></div><div class="stat"><b id="unknownCount">۰</b><span class="small">در حال یادگیری</span></div><div class="stat"><b id="newCount">۰</b><span class="small">تعیین‌نشده</span></div></div>
+ <div class="progress-track"><div id="progressBar"></div></div>
+ <input id="search" type="search" placeholder="جست‌وجو در انگلیسی، معنی یا توضیحات"><select id="filterStatus" aria-label="فیلتر وضعیت یادگیری" style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff"><option value="all">همه واژه‌ها</option><option value="known">فقط بلدم</option><option value="unknown">در حال یادگیری</option><option value="new">تعیین‌تکلیف‌نشده</option></select>
+ <div id="words" class="small" style="margin-top:8px">در حال آماده‌سازی واژه‌نامه…</div>
+ <div class="row" style="margin-top:10px"><button id="export">پشتیبان‌گیری از وضعیت لغات</button><label class="filebtn" style="flex:0">بازیابی<input id="restore" type="file" accept=".json,application/json"></label></div>
+</section>
+<section class="card small">
+ <b>وضعیت آفلاین</b>
+ <p id="offlineInfo">برای استفاده بدون اینترنت، ابتدا یک‌بار برنامه را در حالت آنلاین باز کن تا فایل‌های برنامه و موتور PDF ذخیره شوند.</p>
+ <p>PDF، CSV و وضعیت لغات در حافظه همین دستگاه ذخیره می‌شوند. پاک‌کردن داده‌های Safari یا حذف وب‌اپ ممکن است این اطلاعات را حذف کند؛ هر چند وقت یک‌بار پشتیبان بگیر.</p>
+</section>
+</main>
+<script src="app.js"></script>
+</body></html>

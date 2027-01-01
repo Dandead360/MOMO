@@ -1,0 +1,24 @@
+{
+  "name": "Equine Reader Professional 5.5",
+  "short_name": "Equine Reader 5.5",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#172b28",
+  "description": "نسخه ۵.۵ مطالعه PDF آفلاین دامپزشکی همراه واژه‌نامه فارسی",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
